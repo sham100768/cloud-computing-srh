@@ -11,6 +11,16 @@ resource "google_storage_bucket" "raw" {
   # Lets `terraform destroy` remove the bucket even if it still holds files.
   # Fine for coursework; think twice before doing this in production.
   force_destroy = true
+  lifecycle_rule {
+    action {
+      type          = "SetStorageClass"
+      storage_class = "NEARLINE"
+    }
+
+    condition {
+      age = 30
+    }
+  }
 
   labels = {
     course  = "cloud-computing-srh"
@@ -20,7 +30,7 @@ resource "google_storage_bucket" "raw" {
 
 # TODO (step 4): give your neighbour read-only access to your project.
 # Uncomment, then run `terraform plan` and read what it will change before you apply.
-#
+
 # resource "google_project_iam_member" "neighbour_viewer" {
 #   project = var.project_id
 #   role    = "roles/viewer"

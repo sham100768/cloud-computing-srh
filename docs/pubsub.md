@@ -6,17 +6,17 @@ URL: https://cc-sandeep.ey.r.appspot.com
 
 Bad (OCEAN) request:
 
-''''
+```
 HTTP/2 400
 {"error":"only AIR events are accepted here; got mode 'OCEAN'. Ocean events go through Kafka."}
-''''
+```
 
 ## Duplicates query (last 15 minutes)
 
-''''
+```
 messages  pubsub_message_ids  distinct_events
 400       400                 380
-''''
+```
 
 20 duplicates: each got its own Pub/Sub message ID, so only event_id reveals them.
 

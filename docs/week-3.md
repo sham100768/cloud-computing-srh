@@ -11,7 +11,7 @@ Both versions build the same table, carrier reliability per day for ocean shipme
 
 All 18 carrier and date rows were identical in arrivals and on-time share. The batch table had one extra group, with a NULL carrier and NULL date, 204 arrivals. In Databricks I found the cause: 1,772 of the 144,670 messages (about 1.2%) use schema version 2, which calls the fields `carrier_code` and `occurred_at` instead of `carrier` and `event_time`. Spark counted those arrivals under NULL. The Beam pipeline dropped them, because it requires `event_time`. So neither version was fully right.
 
-Today's gold table reads both field names, so these events are counted under their real carrier. (Check: compare the gold column with batch and stream in the notebook's last comparison table, and say here which rows are higher.)
+Today's gold table reads both field names, so these events are counted under their real carrier. Gold has 18 rows and 18,365 arrivals in total. That is the same total as the batch table (18,365 across 19 rows, including the 204 arrivals in the NULL group) and 204 more than the stream table (18,161). Those 204 arrivals are exactly the ones the Beam pipeline dropped. So the gold table is the only one of the three that is both complete and clean.
 
 ## Where a lakehouse fits for Alpine
 

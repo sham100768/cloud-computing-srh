@@ -1,5 +1,5 @@
 locals {
-  labels = {
+  labels       = {
     course  = "cloud-computing-srh"
     session = "08"
   }
